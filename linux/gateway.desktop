@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Gateway
+Comment=Open your router's page
+Exec=gateway
+Icon=network-wired
+Terminal=false
+Categories=Network;

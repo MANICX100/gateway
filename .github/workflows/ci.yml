@@ -1,0 +1,61 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.16.0
+      - name: Install Android packages
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            'ndk;27.3.13750724' 'platforms;android-36' 'build-tools;36.0.0' >/dev/null
+      - name: Create a throwaway signing key
+        run: |
+          mkdir -p ~/.android
+          keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android \
+            -alias debug -keyalg RSA -validity 2 -dname CN=CI
+      - run: unset ANDROID_NDK_HOME; ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: build/dist
+  linux:
+    needs: build
+    strategy:
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: |
+          mkdir out && tar -xzf "gateway-linux-$(uname -m).tar.gz" -C out
+          tests/linux.sh out/bin/gateway
+  windows:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-latest, arch: x64}
+          - {os: windows-latest, arch: x86}
+          - {os: windows-11-arm, arch: arm64}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+      - shell: pwsh
+        run: tests/windows.ps1 -Exe ./gateway-windows-${{ matrix.arch }}.exe

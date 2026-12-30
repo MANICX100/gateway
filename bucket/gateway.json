@@ -1,0 +1,41 @@
+{
+    "version": "1.0.0",
+    "description": "Opens your router's page in the default browser",
+    "homepage": "https://github.com/MANICX100/gateway",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/MANICX100/gateway/releases/download/v1.0.0/gateway-windows-x64.exe#/gateway.exe",
+            "hash": "0a4cabc5d9da46c86e36b04bd764a8a37bfa204ddf6d4fb12a9acf06d0c162ef"
+        },
+        "32bit": {
+            "url": "https://github.com/MANICX100/gateway/releases/download/v1.0.0/gateway-windows-x86.exe#/gateway.exe",
+            "hash": "bf1d120a57b6c8b52a2c7a8d52fcf0700128cb5a44725b03cc5a51be6b0ad59d"
+        },
+        "arm64": {
+            "url": "https://github.com/MANICX100/gateway/releases/download/v1.0.0/gateway-windows-arm64.exe#/gateway.exe",
+            "hash": "f676f38a23829fe8395d4e376c939df72cb749d71a97624a4f48bc0ce606dee3"
+        }
+    },
+    "bin": "gateway.exe",
+    "shortcuts": [
+        [
+            "gateway.exe",
+            "Gateway"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/MANICX100/gateway/releases/download/v$version/gateway-windows-x64.exe#/gateway.exe"
+            },
+            "32bit": {
+                "url": "https://github.com/MANICX100/gateway/releases/download/v$version/gateway-windows-x86.exe#/gateway.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/MANICX100/gateway/releases/download/v$version/gateway-windows-arm64.exe#/gateway.exe"
+            }
+        }
+    }
+}

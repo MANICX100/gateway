@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.manicx100.gateway"
+    android:versionCode="1" android:versionName="1.0.0">
+    <!-- Targeting API 37 would require a runtime prompt for local network access. -->
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="36" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:label="Gateway" android:icon="@drawable/icon"
+        android:hasCode="false" android:allowBackup="false"
+        android:extractNativeLibs="false" android:theme="@android:style/Theme.NoDisplay">
+        <activity android:name="android.app.NativeActivity"
+            android:exported="true" android:excludeFromRecents="true"
+            android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
